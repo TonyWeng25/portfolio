@@ -1,55 +1,125 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>projet-12</title>
-  <link rel="stylesheet" href="..\..\..\..\assets\style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Détection de faux billets – Tony Weng</title>
+  <meta name="description" content="Projet 12 de ma formation Data Analyst : Comparaison de modèles supervisés et non supervisés, avec un script de prédiction prêt à l&#x27;emploi.">
+  <meta name="author" content="Tony Weng">
+  <link rel="canonical" href="https://tonyweng25.github.io/portfolio/data-analyst/projets-formation/RNCP37837BC05/projet-12/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Détection de faux billets – Tony Weng">
+  <meta property="og:description" content="Projet 12 de ma formation Data Analyst : Comparaison de modèles supervisés et non supervisés, avec un script de prédiction prêt à l&#x27;emploi.">
+  <meta property="og:url" content="https://tonyweng25.github.io/portfolio/data-analyst/projets-formation/RNCP37837BC05/projet-12/">
+  <meta property="og:image" content="https://tonyweng25.github.io/portfolio/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("tw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../../../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/style.css">
+  <script src="../../../../assets/site.js" defer></script>
 </head>
 <body>
-<div class="section">
-  <h1>Projet 12 - Détectez des faux billets avec R ou Python</h1>
-  <p><strong>Bloc RNCP</strong> : <a href="../">RNCP37837BC05 - Spécialisation Data Analyst - Statistiques : Réaliser des tests statistiques et concevoir des modèles d’apprentissage supervisé et non supervisé</a></p>
-  <p><strong>Durée indicative</strong> : 70 heures</p>
-</div>
-<hr />
-<div class="section">
-  <h2>Compétences du projet</h2>
-  <ul>
-    <li>Utiliser un modèle d’apprentissage supervisé pour réaliser une prédiction</li>
-    <li>Entraîner un modèle d’apprentissage non supervisé pour exploiter les données</li>
-    <li>Évaluer et comparer les performances de différents modèles</li>
-  </ul>
-</div>
-<div class="section">
-  <h2>Soft skills travaillés pendant le projet</h2>
-  <ul>
-    <li>Communication : soutenance</li>
-    <li>Organistaion & autonomie : projet en autodidacte, une session de mentorat par semaine</li>
-    <li>Esprit analytique & critique : analyse des données et interprétation des résultats</li>
-    <li>Rigueur : comparaison de différentes méthodes</li>
-  </ul>
-</div>
-<div class="section">
-  <h2>Outils utilisés</h2>
-  <ul>
-    <li>Python (Pandas, Matplotlib, Seaborn, Scipy, Scikit-learn)</li>
-    <li>Suite Microsoft (PowerPoint)</li>
-  </ul>
-</div>
-<div class="section">
-  <h2>Livrables du projet</h2>
-  <ul>
-    <li><a href="./1_Notebook_analyse.ipynb">Notebook Jupyter</a></li>
-    <li><a href="./2_modèle.pkl">Modèle entraîné</a></li>
-    <li><a href="./3_presentation.pdf">Support de présentation</a></li>
-    <li><a href="./prediction.py">Script Python pour prédiction</a></li>
-  </ul>
-</div>
-<hr />
-<li><a href="../" class="button">Retour à la présentation du bloc RNCP</a></li>
-<li><a href="../../" class="button">Retour à la présentation générale des projets de formation</a></li>
-<li><a href="../../../" class="button">Retour à la présentation du parcours Data Analyst</a></li>
-<li><a href="../../../../" class="button">Retour à l'accueil du portfolio</a></li>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../../../../data-analyst/" aria-label="Tony Weng, accueil du portfolio"><span class="logo-mark" aria-hidden="true">TW</span><span>Tony Weng</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../../../../data-analyst/#projets">Projets</a>
+      <a href="../../../../data-analyst/projets-formation/" aria-current="page">Formation</a>
+      <a href="../../../../data-analyst/#parcours">Parcours</a>
+      <a href="../../../../data-analyst/#competences">Compétences</a>
+      <a href="../../../../data-analyst/#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Basculer entre thème clair et sombre">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<main id="contenu" class="wrap page">
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <ol>
+      <li><a href="../../../../data-analyst/">Accueil</a></li>
+      <li><a href="../../">Projets de formation</a></li>
+      <li><a href="../">Bloc BC05</a></li>
+      <li aria-current="page">Projet 12</li>
+    </ol>
+  </nav>
+  <header class="page-head">
+    <p class="eyebrow">Projet 12 · Formation Data Analyst OpenClassrooms</p>
+    <h1>Détection de faux billets</h1>
+    <p class="lede">Comparaison de modèles supervisés et non supervisés, avec un script de prédiction prêt à l’emploi.</p>
+    <dl class="facts">
+      <div><dt>intitulé officiel</dt><dd>Détectez des faux billets avec R ou Python</dd></div>
+      <div><dt>bloc de compétences</dt><dd><a href="../">RNCP37837BC05</a><br>Réaliser des tests statistiques et concevoir des modèles d’apprentissage supervisé et non supervisé</dd></div>
+      <div><dt>durée indicative</dt><dd>70 heures</dd></div>
+    </dl>
+  </header>
+
+  <section class="block" aria-labelledby="livrables">
+    <div class="block-head"><h2 id="livrables">Livrables</h2><p class="meta">4 livrables</p></div>
+    <ul class="files">
+        <li class="file">
+          <span class="ext">IPYNB</span>
+          <span class="file-label"><a href="https://github.com/TonyWeng25/portfolio/blob/main/data-analyst/projets-formation/RNCP37837BC05/projet-12/1_Notebook_analyse.ipynb" target="_blank" rel="noopener">Notebook Jupyter</a></span>
+          <span class="file-hint">713 Ko · aperçu sur GitHub</span>
+        </li>
+        <li class="file">
+          <span class="ext">PKL</span>
+          <span class="file-label"><a href="./2_mod%C3%A8le.pkl">Modèle entraîné</a></span>
+          <span class="file-hint">454 Ko · télécharger</span>
+        </li>
+        <li class="file">
+          <span class="ext">PDF</span>
+          <span class="file-label"><a href="./3_presentation.pdf">Support de présentation</a></span>
+          <span class="file-hint">424 Ko · ouvrir</span>
+        </li>
+        <li class="file">
+          <span class="ext">PY</span>
+          <span class="file-label"><a href="https://github.com/TonyWeng25/portfolio/blob/main/data-analyst/projets-formation/RNCP37837BC05/projet-12/prediction.py" target="_blank" rel="noopener">Script Python pour prédiction</a></span>
+          <span class="file-hint">2 Ko · aperçu sur GitHub</span>
+        </li>
+    </ul>
+  </section>
+
+  <div class="two block">
+    <section aria-labelledby="competences-projet">
+      <h2 id="competences-projet">Compétences du projet</h2>
+      <ul class="list">
+        <li>Utiliser un modèle d’apprentissage supervisé pour réaliser une prédiction</li>
+        <li>Entraîner un modèle d’apprentissage non supervisé pour exploiter les données</li>
+        <li>Évaluer et comparer les performances de différents modèles</li>
+      </ul>
+    </section>
+    <section aria-labelledby="soft-skills">
+      <h2 id="soft-skills">Soft skills travaillées</h2>
+      <dl class="pairs">
+        <div><dt>Communication</dt><dd>soutenance</dd></div>
+        <div><dt>Organisation et autonomie</dt><dd>projet en autodidacte, une session de mentorat par semaine</dd></div>
+        <div><dt>Esprit analytique et critique</dt><dd>analyse des données et interprétation des résultats</dd></div>
+        <div><dt>Rigueur</dt><dd>comparaison de différentes méthodes</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="block" aria-labelledby="outils">
+    <h2 id="outils">Outils utilisés</h2>
+    <ul class="tags"><li>Python (pandas, Matplotlib, Seaborn, SciPy, scikit-learn)</li><li>Suite Microsoft Office (PowerPoint)</li></ul>
+  </section>
+
+  <nav class="pager" aria-label="Autres projets">
+    <a class="prev" href="../../RNCP37837BC07/projet-11/"><span>← Projet précédent</span><strong>Étude de marché</strong></a><a class="next" href="../../RNCP37837BC04/projet-13/"><span>Projet suivant →</span><strong>Pilotage de la création de ce portfolio</strong></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Tony Weng · <a href="mailto:tonyweng25@gmail.com">tonyweng25@gmail.com</a></span>
+    <nav aria-label="Profils">
+      <a href="https://www.linkedin.com/in/tonyweng25" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/TonyWeng25" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

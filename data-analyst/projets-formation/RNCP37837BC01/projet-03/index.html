@@ -1,57 +1,125 @@
 <!doctype html>
-<html lang="en">
+<html lang="fr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>projet-03</title>
-  <link rel="stylesheet" href="..\..\..\..\assets\style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requêtes SQL sur une base de données – Tony Weng</title>
+  <meta name="description" content="Projet 3 de ma formation Data Analyst : Chargement des données dans SQLite, création du schéma et requêtes SQL pour aider à la prise de décision.">
+  <meta name="author" content="Tony Weng">
+  <link rel="canonical" href="https://tonyweng25.github.io/portfolio/data-analyst/projets-formation/RNCP37837BC01/projet-03/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Requêtes SQL sur une base de données – Tony Weng">
+  <meta property="og:description" content="Projet 3 de ma formation Data Analyst : Chargement des données dans SQLite, création du schéma et requêtes SQL pour aider à la prise de décision.">
+  <meta property="og:url" content="https://tonyweng25.github.io/portfolio/data-analyst/projets-formation/RNCP37837BC01/projet-03/">
+  <meta property="og:image" content="https://tonyweng25.github.io/portfolio/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("tw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../../../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../../assets/style.css">
+  <script src="../../../../assets/site.js" defer></script>
 </head>
 <body>
-<div class="section">
-  <h1>Projet 3 - Requêtez une base de données avec SQL</h1>
-  <p>  <p><strong>Bloc RNCP</strong> : <a href="../">RNCP37837BC01 - Structurer et gérer la base de données</a><br></p>
-  <p>  <strong>Durée indicative</strong> : 30 heures</p>
-</div>
-<hr />
-<div class="section">
-  <h2>Compétences du projet</h2>
-  <ul>
-    <li>Charger des données dans une base de données</li>
-    <li>Créer un schéma de base de données</li>
-    <li>Rédiger des requêtes SQL simples pour aider à la prise de décision</li>
-  </ul>
-</div>
-<div class="section">
-  <h2>Soft skills travaillés pendant le projet</h2>
-  <ul>
-    <li>Communication : soutenance</li>
-    <li>Organisation & autonomie : projet en autodidacte, une session de mentorat par semaine</li>
-    <li>Esprit analytique & critique : auto-évaluation des compétences</li>
-    <li>Rigueur & précision : vérification des résultats</li>
-  </ul>
-</div>
-<div class="section">
-  <h2>Outils utilisés</h2>
-  <ul>
-    <li>SQL (SQLite)</li>
-    <li>DB Browser for SQLite</li>
-    <li>Suite Microsoft Office (Word, PowerPoint)</li>
-  </ul>
-</div>
-<hr />
-<div class="section">
-  <h2>Livrables du projet</h2>
-  <ul>
-    <li><a href="./1_document_technique.pdf">Document technique</a></li>
-    <li><a href="./2_liste.pdf">Liste des requêtes avec les résultats</a></li>
-    <li><a href="./3_méthodologie.pdf">Présentation de la méthodologie et rappel des résultats</a></li>
-    <li><a href="./4_grille.pdf">Grille d'auto-évaluation</a></li>
-  </ul>
-</div>
-<hr />
-<li><a href="../" class="button">Retour à la présentation du bloc RNCP</a></li>
-<li><a href="../../" class="button">Retour à la présentation générale des projets de formation</a></li>
-<li><a href="../../../" class="button">Retour à la présentation du parcours Data Analyst</a></li>
-<li><a href="../../../../" class="button">Retour à l'accueil du portfolio</a></li>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../../../../data-analyst/" aria-label="Tony Weng, accueil du portfolio"><span class="logo-mark" aria-hidden="true">TW</span><span>Tony Weng</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../../../../data-analyst/#projets">Projets</a>
+      <a href="../../../../data-analyst/projets-formation/" aria-current="page">Formation</a>
+      <a href="../../../../data-analyst/#parcours">Parcours</a>
+      <a href="../../../../data-analyst/#competences">Compétences</a>
+      <a href="../../../../data-analyst/#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Basculer entre thème clair et sombre">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<main id="contenu" class="wrap page">
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <ol>
+      <li><a href="../../../../data-analyst/">Accueil</a></li>
+      <li><a href="../../">Projets de formation</a></li>
+      <li><a href="../">Bloc BC01</a></li>
+      <li aria-current="page">Projet 3</li>
+    </ol>
+  </nav>
+  <header class="page-head">
+    <p class="eyebrow">Projet 03 · Formation Data Analyst OpenClassrooms</p>
+    <h1>Requêtes SQL sur une base de données</h1>
+    <p class="lede">Chargement des données dans SQLite, création du schéma et requêtes SQL pour aider à la prise de décision.</p>
+    <dl class="facts">
+      <div><dt>intitulé officiel</dt><dd>Requêtez une base de données avec SQL</dd></div>
+      <div><dt>bloc de compétences</dt><dd><a href="../">RNCP37837BC01</a><br>Structurer et gérer la base de données</dd></div>
+      <div><dt>durée indicative</dt><dd>30 heures</dd></div>
+    </dl>
+  </header>
+
+  <section class="block" aria-labelledby="livrables">
+    <div class="block-head"><h2 id="livrables">Livrables</h2><p class="meta">4 livrables</p></div>
+    <ul class="files">
+        <li class="file">
+          <span class="ext">PDF</span>
+          <span class="file-label"><a href="./1_document_technique.pdf">Document technique</a></span>
+          <span class="file-hint">350 Ko · ouvrir</span>
+        </li>
+        <li class="file">
+          <span class="ext">PDF</span>
+          <span class="file-label"><a href="./2_liste.pdf">Liste des requêtes avec les résultats</a></span>
+          <span class="file-hint">163 Ko · ouvrir</span>
+        </li>
+        <li class="file">
+          <span class="ext">PDF</span>
+          <span class="file-label"><a href="./3_m%C3%A9thodologie.pdf">Présentation de la méthodologie et rappel des résultats</a></span>
+          <span class="file-hint">920 Ko · ouvrir</span>
+        </li>
+        <li class="file">
+          <span class="ext">PDF</span>
+          <span class="file-label"><a href="./4_grille.pdf">Grille d’auto-évaluation</a></span>
+          <span class="file-hint">154 Ko · ouvrir</span>
+        </li>
+    </ul>
+  </section>
+
+  <div class="two block">
+    <section aria-labelledby="competences-projet">
+      <h2 id="competences-projet">Compétences du projet</h2>
+      <ul class="list">
+        <li>Charger des données dans une base de données</li>
+        <li>Créer un schéma de base de données</li>
+        <li>Rédiger des requêtes SQL simples pour aider à la prise de décision</li>
+      </ul>
+    </section>
+    <section aria-labelledby="soft-skills">
+      <h2 id="soft-skills">Soft skills travaillées</h2>
+      <dl class="pairs">
+        <div><dt>Communication</dt><dd>soutenance</dd></div>
+        <div><dt>Organisation et autonomie</dt><dd>projet en autodidacte, une session de mentorat par semaine</dd></div>
+        <div><dt>Esprit analytique et critique</dt><dd>auto-évaluation des compétences</dd></div>
+        <div><dt>Rigueur et précision</dt><dd>vérification des résultats</dd></div>
+      </dl>
+    </section>
+  </div>
+
+  <section class="block" aria-labelledby="outils">
+    <h2 id="outils">Outils utilisés</h2>
+    <ul class="tags"><li>SQL (SQLite)</li><li>DB Browser for SQLite</li><li>Suite Microsoft Office (Word, PowerPoint)</li></ul>
+  </section>
+
+  <nav class="pager" aria-label="Autres projets">
+    <a class="prev" href="../../RNCP37837BC03/projet-02/"><span>← Projet précédent</span><strong>Analyse des ventes d’un e-commerce</strong></a><a class="next" href="../../RNCP37837BC02/projet-04/"><span>Projet suivant →</span><strong>Étude de santé publique</strong></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Tony Weng · <a href="mailto:tonyweng25@gmail.com">tonyweng25@gmail.com</a></span>
+    <nav aria-label="Profils">
+      <a href="https://www.linkedin.com/in/tonyweng25" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/TonyWeng25" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
 </body>
 </html>

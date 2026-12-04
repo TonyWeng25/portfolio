@@ -1,0 +1,24 @@
+# Portfolio de Tony Weng, Data Analyst
+
+Site en ligne : **https://tonyweng25.github.io/portfolio/data-analyst/**
+
+Portfolio de mes projets d'analyse de données : bases de données SQL, analyses en Python, tableaux de bord Power BI et machine learning. Les projets ont été réalisés pendant ma formation Data Analyst chez OpenClassrooms (titre RNCP37837, niveau 6).
+
+Contact : tonyweng25@gmail.com · [LinkedIn](https://www.linkedin.com/in/tonyweng25) · [GitHub](https://github.com/TonyWeng25)
+
+## Contenu
+
+| Dossier | Contenu |
+| --- | --- |
+| `data-analyst/` | Page d'accueil du portfolio : profil, projets filtrables, services, parcours, compétences, contact |
+| `data-analyst/projets-formation/` | Les 13 projets de formation, classés par bloc de compétences RNCP, avec leurs livrables (notebooks, PDF, fichiers Power BI, modèle entraîné…) |
+| `assets/` | Feuille de style commune, script (thème clair/sombre, filtres, copie de l'e-mail), polices, favicon et image d'aperçu |
+| `archive/` | Ancienne version du portfolio, au format Markdown |
+
+## Technique
+
+- Site statique en HTML et CSS, publié avec GitHub Pages, sans framework ni dépendance.
+- Polices auto-hébergées dans `assets/fonts/` (IBM Plex Sans, IBM Plex Mono et Bricolage Grotesque, licence SIL OFL 1.1) : aucune requête vers un service tiers.
+- Thème clair ou sombre selon les réglages de l'appareil, avec un bouton pour basculer.
+- Pages adaptées au mobile.
+- Les notebooks Jupyter, scripts et fichiers CSV s'ouvrent dans l'aperçu de GitHub, les autres livrables se téléchargent directement.
