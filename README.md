@@ -2,7 +2,7 @@
 
 Site en ligne : **https://tonyweng25.github.io/portfolio/data-analyst/**
 
-Portfolio de mes projets d'analyse de données : bases de données SQL, analyses en Python, tableaux de bord Power BI et machine learning. Les projets ont été réalisés pendant ma formation Data Analyst chez OpenClassrooms (titre RNCP37837, niveau 6).
+Portfolio de mes projets d'analyse de données : bases de données SQL, analyses en Python, tableaux de bord Power BI et machine learning. On y trouve un projet personnel, [Maple Tracker](https://github.com/TonyWeng25/maplestory-tracker), et les projets de ma formation Data Analyst chez OpenClassrooms (titre RNCP37837, niveau 6).
 
 Contact : tonyweng25@gmail.com · [LinkedIn](https://www.linkedin.com/in/tonyweng25) · [GitHub](https://github.com/TonyWeng25)
 
@@ -11,8 +11,9 @@ Contact : tonyweng25@gmail.com · [LinkedIn](https://www.linkedin.com/in/tonywen
 | Dossier | Contenu |
 | --- | --- |
 | `data-analyst/` | Page d'accueil du portfolio : profil, projets filtrables, services, parcours, compétences, contact |
+| `data-analyst/projets-personnels/` | Études de cas des projets personnels, dont Maple Tracker : pipeline de données automatisé (Python, SQLite, GitHub Actions) et tableau de bord |
 | `data-analyst/projets-formation/` | Les 13 projets de formation, classés par bloc de compétences RNCP, avec leurs livrables (notebooks, PDF, fichiers Power BI, modèle entraîné…) |
-| `assets/` | Feuille de style commune, script (thème clair/sombre, filtres, copie de l'e-mail), polices, favicon et image d'aperçu |
+| `assets/` | Feuille de style commune, script (thème clair/sombre, filtres, copie de l'e-mail), polices, favicon, image d'aperçu et captures des projets (`assets/projets/`) |
 | `archive/` | Ancienne version du portfolio, au format Markdown |
 
 ## Technique

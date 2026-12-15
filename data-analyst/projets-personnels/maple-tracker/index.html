@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maple Tracker – Tony Weng</title>
+  <meta name="description" content="Étude de cas : pipeline de données automatisé en Python, SQLite et GitHub Actions, avec analyses statistiques et tableau de bord web.">
+  <meta name="author" content="Tony Weng">
+  <link rel="canonical" href="https://tonyweng25.github.io/portfolio/data-analyst/projets-personnels/maple-tracker/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Maple Tracker – Tony Weng">
+  <meta property="og:description" content="Étude de cas : pipeline de données automatisé en Python, SQLite et GitHub Actions, avec analyses statistiques et tableau de bord web.">
+  <meta property="og:url" content="https://tonyweng25.github.io/portfolio/data-analyst/projets-personnels/maple-tracker/">
+  <meta property="og:image" content="https://tonyweng25.github.io/portfolio/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("tw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../../../data-analyst/" aria-label="Tony Weng, accueil du portfolio"><span class="logo-mark" aria-hidden="true">TW</span><span>Tony Weng</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../../../data-analyst/#projets" aria-current="page">Projets</a>
+      <a href="../../../data-analyst/projets-formation/">Formation</a>
+      <a href="../../../data-analyst/#parcours">Parcours</a>
+      <a href="../../../data-analyst/#competences">Compétences</a>
+      <a href="../../../data-analyst/#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Basculer entre thème clair et sombre">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<main id="contenu" class="wrap page">
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <ol>
+      <li><a href="../../../data-analyst/">Accueil</a></li>
+      <li><a href="../../../data-analyst/#projets">Projets</a></li>
+      <li aria-current="page">Maple Tracker</li>
+    </ol>
+  </nav>
+  <header class="page-head">
+    <p class="eyebrow">Projet personnel · décembre 2026</p>
+    <h1>Maple Tracker</h1>
+    <p class="lede">Un pipeline de données qui suit chaque jour la progression de mes personnages du jeu MapleStory (serveurs européens et américains). Il collecte les classements publics, conserve l’historique en SQLite, l’analyse en notebooks et le présente dans un tableau de bord web, sans aucune intervention manuelle.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="https://tonyweng25.github.io/maplestory-tracker/" target="_blank" rel="noopener">Ouvrir le tableau de bord</a>
+      <a class="btn btn-ghost" href="https://github.com/TonyWeng25/maplestory-tracker" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </div>
+    <dl class="facts">
+      <div><dt>rôle</dt><dd>Conception, développement et analyse, en autonomie</dd></div>
+      <div><dt>stack</dt><dd>Python, SQLite, GitHub Actions, JavaScript</dd></div>
+      <div><dt>fréquence</dt><dd>Collecte quotidienne, recensement hebdomadaire</dd></div>
+    </dl>
+  </header>
+
+  <figure class="figure case-shot">
+    <div class="shot"><img class="only-light" src="../../../assets/projets/maple-tracker-light.webp" width="1600" height="1000" alt="Tableau de bord Maple Tracker : fiche du personnage principal, progression et classements"><img class="only-dark" src="../../../assets/projets/maple-tracker-dark.webp" width="1600" height="1000" alt="Tableau de bord Maple Tracker : fiche du personnage principal, progression et classements" loading="lazy"></div>
+    <figcaption>Le tableau de bord : niveau, EXP gagnée par jour, score hebdomadaire et classements du personnage principal.</figcaption>
+  </figure>
+
+  <section class="block" aria-labelledby="questions">
+    <h2 id="questions">Les questions de départ</h2>
+    <ul class="list">
+      <li>Quand vais-je atteindre le prochain niveau, et le niveau maximal ?</li>
+      <li>Est-ce que je progresse plus vite que les autres joueurs de ma classe, à niveau égal ?</li>
+      <li>Qui joue quoi en fin de jeu, et les deux serveurs se ressemblent-ils ?</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="pipeline">
+    <h2 id="pipeline">Le pipeline</h2>
+    <ol class="pipeline">
+        <li>
+          <h3>Collecte</h3>
+          <p>Un client Python interroge l’API publique des classements de Nexon (non documentée, sans clé) : 9 classements par personnage, les 2 joueurs au-dessus et en dessous sur chacun, et les ~100 joueurs de la même classe classés autour. Le client respecte les limites de débit : environ un appel par seconde, ralentissement automatique en cas de refus.</p>
+          <p class="stack">requests · API REST</p>
+        </li>
+        <li>
+          <h3>Stockage</h3>
+          <p>Les données vont dans une base SQLite : un instantané par personnage et par jour, avec un schéma versionné et migré automatiquement. Les gains d’EXP se calculent en SQL avec des fonctions de fenêtrage (LAG), dans des vues prêtes pour l’analyse.</p>
+          <p class="stack">SQLite · SQL</p>
+        </li>
+        <li>
+          <h3>Analyse</h3>
+          <p>Trois notebooks Jupyter répondent chacun à une question : progression et projection, comparaison avec les joueurs de la même classe, démographie des serveurs. Tant que l’historique réel est trop court, ils basculent sur une base simulée, clairement signalée sur chaque graphique.</p>
+          <p class="stack">pandas · SciPy · Matplotlib · Jupyter</p>
+        </li>
+        <li>
+          <h3>Restitution</h3>
+          <p>L’export produit les données d’un tableau de bord web (graphiques, classements, objectifs modifiables, thème clair ou sombre, version mobile), publié avec GitHub Pages, ainsi qu’un classeur Excel et des fichiers CSV.</p>
+          <p class="stack">JavaScript · Chart.js · Excel</p>
+        </li>
+        <li>
+          <h3>Automatisation</h3>
+          <p>Des workflows GitHub Actions lancent la collecte quotidienne et le recensement hebdomadaire, puis versionnent les données. Le score saisi à la main (Culvert) passe par un formulaire GitHub prérempli depuis le tableau de bord.</p>
+          <p class="stack">GitHub Actions · cron</p>
+        </li>
+        <li>
+          <h3>Qualité</h3>
+          <p>31 tests pytest s’appuient sur de vraies réponses de l’API. Les données de démonstration vivent dans une base séparée et ne se mélangent jamais aux données réelles.</p>
+          <p class="stack">pytest</p>
+        </li>
+    </ol>
+  </section>
+
+  <section class="block" aria-labelledby="analyses">
+    <h2 id="analyses">Les analyses</h2>
+    <dl class="pairs">
+        <div><dt>01 · Progression</dt><dd>À quel rythme est-ce que je progresse, et quand vais-je atteindre le prochain niveau ? Fonctions de fenêtrage SQL, moyennes mobiles, profil par jour de la semaine, projection avec bande d’incertitude (moyenne sur 30 jours et régression linéaire).</dd></div>
+        <div><dt>02 · Comparaison avec ma classe</dt><dd>Est-ce que je progresse plus vite que les joueurs de ma classe à mon niveau ? Percentiles, intervalle de confiance par bootstrap (10 000 rééchantillonnages), test des rangs signés de Wilcoxon.</dd></div>
+        <div><dt>03 · Démographie des serveurs</dt><dd>Quelles classes dominent en fin de jeu, et les deux serveurs se ressemblent-ils ? Recherche par interpolation dans les classements, parts et rangs par classe, test du khi-deux, évolution d’une semaine à l’autre.</dd></div>
+    </dl>
+  </section>
+
+  <section class="block" aria-labelledby="resultat">
+    <h2 id="resultat">Exemple de résultat</h2>
+    <div class="gallery">
+      <figure class="figure"><div class="shot"><img class="only-light" src="../../../assets/projets/maple-tracker-charts-light.webp" width="1600" height="1029" alt="Graphiques de progression et comparaison avec les joueurs de la même classe" loading="lazy"><img class="only-dark" src="../../../assets/projets/maple-tracker-charts-dark.webp" width="1600" height="1029" alt="Graphiques de progression et comparaison avec les joueurs de la même classe" loading="lazy"></div>
+        <figcaption>Progression, EXP par jour et position parmi les joueurs de la même classe.</figcaption></figure>
+      <figure class="figure"><div class="shot"><img class="only-light" src="../../../assets/projets/maple-tracker-rankings-light.webp" width="1600" height="1117" alt="Évolution des quatre classements avec les joueurs voisins" loading="lazy"><img class="only-dark" src="../../../assets/projets/maple-tracker-rankings-dark.webp" width="1600" height="1117" alt="Évolution des quatre classements avec les joueurs voisins" loading="lazy"></div>
+        <figcaption>Les quatre classements suivis, avec les joueurs juste au-dessus et en dessous.</figcaption></figure>
+    </div>
+    <p class="result">Semaine du 7 au 14 décembre 2026 : mon personnage principal a gagné en moyenne <strong>5,50 T</strong> d’EXP par jour, contre une médiane de 348,68 Md pour les 97 joueurs de sa classe classés autour de lui. Il progresse plus vite que <strong>96 %</strong> d’entre eux.</p>
+  </section>
+
+  <section class="block" aria-labelledby="defis">
+    <h2 id="defis">Les difficultés rencontrées</h2>
+    <ul class="list">
+        <li><strong>Limites de débit de l’API.</strong> Depuis les serveurs de GitHub, Nexon répond lentement et bloque les rafales. Le recensement repart des comptes de la semaine précédente (environ 11 requêtes par classe au lieu de 45), ralentit de lui-même quand l’API refuse, et travaille par passes de 90 minutes reprises automatiquement.</li>
+        <li><strong>Planification peu fiable.</strong> GitHub retarde ou annule souvent les tâches planifiées. La collecte tourne donc plusieurs fois par jour et ne garde qu’un instantané par jour. Une exécution qui ne trouve rien de nouveau n’écrit rien, ce qui évite d’enregistrer une fausse journée à 0 EXP.</li>
+        <li><strong>Règles métier du jeu.</strong> Certaines données ne sont publiées que pour un seul personnage par compte (Légion) : le tracker les partage entre les personnages d’un même compte, y compris dans l’historique.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="competences-mt">
+    <h2 id="competences-mt">Ce que ce projet démontre</h2>
+    <ul class="list">
+        <li>Concevoir et automatiser un pipeline de données complet, de l’API au tableau de bord.</li>
+        <li>Modéliser une base SQLite et calculer des indicateurs en SQL avec des fonctions de fenêtrage.</li>
+        <li>Formuler des questions et y répondre avec des statistiques inférentielles (bootstrap, Wilcoxon, khi-deux).</li>
+        <li>Restituer des résultats dans un tableau de bord interactif, un classeur Excel et des notebooks.</li>
+        <li>Fiabiliser un projet : tests automatisés, données de démonstration séparées, documentation détaillée.</li>
+    </ul>
+    <div class="block"><ul class="tags"><li>Python</li><li>SQLite</li><li>GitHub Actions</li><li>pandas</li><li>SciPy</li><li>Chart.js</li><li>Matplotlib</li><li>Jupyter</li><li>pytest</li><li>JavaScript</li><li>Excel</li></ul></div>
+  </section>
+
+  <p class="note">Projet de fan non officiel, sans lien avec NEXON. MapleStory est une marque de NEXON Korea Corporation et NEXON America Inc. Les données de jeu appartiennent à NEXON. Code et analyses © 2026 Tony Weng, tous droits réservés.</p>
+
+  <nav class="pager" aria-label="Autres projets">
+    <a class="next" href="../../../data-analyst/projets-formation/"><span>Voir aussi →</span><strong>Les 13 projets de formation</strong></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Tony Weng · <a href="mailto:tonyweng25@gmail.com">tonyweng25@gmail.com</a></span>
+    <nav aria-label="Profils">
+      <a href="https://www.linkedin.com/in/tonyweng25" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/TonyWeng25" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
