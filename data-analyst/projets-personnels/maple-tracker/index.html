@@ -60,6 +60,18 @@
     </dl>
   </header>
 
+  <section class="block" aria-labelledby="competences-mt">
+    <h2 id="competences-mt">Ce que ce projet démontre</h2>
+    <ul class="list">
+        <li>Concevoir et automatiser un pipeline de données complet, de l’API au tableau de bord.</li>
+        <li>Modéliser une base SQLite et calculer des indicateurs en SQL avec des fonctions de fenêtrage.</li>
+        <li>Formuler des questions et y répondre avec des statistiques inférentielles (bootstrap, Wilcoxon, khi-deux).</li>
+        <li>Restituer des résultats dans un tableau de bord interactif, un classeur Excel et des notebooks.</li>
+        <li>Fiabiliser des données : tests automatisés, données de démonstration séparées, corrections traçables et documentation détaillée.</li>
+    </ul>
+    <div class="demo-tags"><ul class="tags"><li>Python</li><li>SQLite</li><li>GitHub Actions</li><li>pandas</li><li>SciPy</li><li>Chart.js</li><li>Matplotlib</li><li>Jupyter</li><li>pytest</li><li>JavaScript</li><li>Excel</li></ul></div>
+  </section>
+
   <figure class="figure case-shot">
     <div class="shot"><img class="only-light" src="../../../assets/projets/maple-tracker-light.webp" width="1600" height="1000" alt="Tableau de bord Maple Tracker : fiche du personnage principal, progression et classements"><img class="only-dark" src="../../../assets/projets/maple-tracker-dark.webp" width="1600" height="1000" alt="Tableau de bord Maple Tracker : fiche du personnage principal, progression et classements" loading="lazy"></div>
     <figcaption>Le tableau de bord : niveau, EXP gagnée par jour, score hebdomadaire et classements du personnage principal.</figcaption>
@@ -94,7 +106,7 @@
         </li>
         <li>
           <h3>Restitution</h3>
-          <p>L’export produit les données d’un tableau de bord web (graphiques, classements, objectifs modifiables, thème clair ou sombre, version mobile), publié avec GitHub Pages, ainsi qu’un classeur Excel et des fichiers CSV.</p>
+          <p>L’export alimente un tableau de bord web publié avec GitHub Pages, en trois vues : la fiche de chaque personnage (progression, classements, objectifs modifiables), une comparaison de tous les personnages (EXP par jour, part de l’EXP de la période, score hebdomadaire côte à côte) et la démographie des serveurs, avec l’évolution d’une semaine à l’autre. Il s’accompagne d’un classeur Excel et de fichiers CSV.</p>
           <p class="stack">JavaScript · Chart.js · Excel</p>
         </li>
         <li>
@@ -104,8 +116,8 @@
         </li>
         <li>
           <h3>Qualité</h3>
-          <p>31 tests pytest s’appuient sur de vraies réponses de l’API. Les données de démonstration vivent dans une base séparée et ne se mélangent jamais aux données réelles.</p>
-          <p class="stack">pytest</p>
+          <p>36 tests pytest s’appuient sur de vraies réponses de l’API. Les données de démonstration vivent dans une base séparée et ne se mélangent jamais aux données réelles. Une correction ponctuelle des données stockées passe par un fichier versionné, appliqué une seule fois par l’exécution suivante : chaque modification de l’historique reste traçable.</p>
+          <p class="stack">pytest · Git</p>
         </li>
     </ol>
   </section>
@@ -115,7 +127,7 @@
     <dl class="pairs">
         <div><dt>01 · Progression</dt><dd>À quel rythme est-ce que je progresse, et quand vais-je atteindre le prochain niveau ? Fonctions de fenêtrage SQL, moyennes mobiles, profil par jour de la semaine, projection avec bande d’incertitude (moyenne sur 30 jours et régression linéaire).</dd></div>
         <div><dt>02 · Comparaison avec ma classe</dt><dd>Est-ce que je progresse plus vite que les joueurs de ma classe à mon niveau ? Percentiles, intervalle de confiance par bootstrap (10 000 rééchantillonnages), test des rangs signés de Wilcoxon.</dd></div>
-        <div><dt>03 · Démographie des serveurs</dt><dd>Quelles classes dominent en fin de jeu, et les deux serveurs se ressemblent-ils ? Recherche par interpolation dans les classements, parts et rangs par classe, test du khi-deux, évolution d’une semaine à l’autre.</dd></div>
+        <div><dt>03 · Démographie des serveurs</dt><dd>Quelles classes dominent en fin de jeu, et les deux serveurs se ressemblent-ils ? Effectifs par classe et par serveur du niveau 260 au niveau 300, recherche par interpolation dans les classements, parts et rangs par classe, test du khi-deux, évolution nette d’une semaine à l’autre.</dd></div>
     </dl>
   </section>
 
@@ -126,8 +138,10 @@
         <figcaption>Progression, EXP par jour et position parmi les joueurs de la même classe.</figcaption></figure>
       <figure class="figure"><div class="shot"><img class="only-light" src="../../../assets/projets/maple-tracker-rankings-light.webp" width="1600" height="1117" alt="Évolution des quatre classements avec les joueurs voisins" loading="lazy"><img class="only-dark" src="../../../assets/projets/maple-tracker-rankings-dark.webp" width="1600" height="1117" alt="Évolution des quatre classements avec les joueurs voisins" loading="lazy"></div>
         <figcaption>Les quatre classements suivis, avec les joueurs juste au-dessus et en dessous.</figcaption></figure>
+      <figure class="figure wide"><div class="shot"><img class="only-light" src="../../../assets/projets/maple-tracker-compare-light.webp" width="1600" height="1500" alt="Vue de comparaison : EXP par jour de chaque personnage, part de l'EXP sur 7 jours, score hebdomadaire et tableau récapitulatif" loading="lazy"><img class="only-dark" src="../../../assets/projets/maple-tracker-compare-dark.webp" width="1600" height="1500" alt="Vue de comparaison : EXP par jour de chaque personnage, part de l'EXP sur 7 jours, score hebdomadaire et tableau récapitulatif" loading="lazy"></div>
+        <figcaption>La vue de comparaison : EXP par jour, part de chaque personnage dans l’EXP de la période, score hebdomadaire côte à côte et tableau récapitulatif.</figcaption></figure>
     </div>
-    <p class="result">Semaine du 7 au 14 décembre 2026 : mon personnage principal a gagné en moyenne <strong>5,50 T</strong> d’EXP par jour, contre une médiane de 348,68 Md pour les 97 joueurs de sa classe classés autour de lui. Il progresse plus vite que <strong>96 %</strong> d’entre eux.</p>
+    <p class="result">Semaine du 8 au 15 décembre 2026 : mon personnage principal a gagné en moyenne <strong>5,64 T</strong> d’EXP par jour, contre une médiane de 287,31 Md pour les 96 joueurs de sa classe classés autour de lui. Il se place <strong>5<sup>e</sup> sur 97</strong> et progresse plus vite que <strong>96 %</strong> d’entre eux.</p>
   </section>
 
   <section class="block" aria-labelledby="defis">
@@ -135,20 +149,9 @@
     <ul class="list">
         <li><strong>Limites de débit de l’API.</strong> Depuis les serveurs de GitHub, Nexon répond lentement et bloque les rafales. Le recensement repart des comptes de la semaine précédente (environ 11 requêtes par classe au lieu de 45), ralentit de lui-même quand l’API refuse, et travaille par passes de 90 minutes reprises automatiquement.</li>
         <li><strong>Planification peu fiable.</strong> GitHub retarde ou annule souvent les tâches planifiées. La collecte tourne donc plusieurs fois par jour et ne garde qu’un instantané par jour. Une exécution qui ne trouve rien de nouveau n’écrit rien, ce qui évite d’enregistrer une fausse journée à 0 EXP.</li>
+        <li><strong>Cohérence des mesures dans le temps.</strong> L’ajout d’un palier (niveau 295) en cours de semaine a d’abord recompté tous les niveaux de la semaine à une autre date, ce qui mélangeait deux jours de mesure. Les chiffres d’origine ont été restaurés par une correction versionnée, et un nouveau palier se calcule désormais sans recompter les niveaux déjà mesurés. Les évolutions affichées sont nettes : un joueur supprimé ou banni sort des classements, donc une légère baisse est réelle.</li>
         <li><strong>Règles métier du jeu.</strong> Certaines données ne sont publiées que pour un seul personnage par compte (Légion) : le tracker les partage entre les personnages d’un même compte, y compris dans l’historique.</li>
     </ul>
-  </section>
-
-  <section class="block" aria-labelledby="competences-mt">
-    <h2 id="competences-mt">Ce que ce projet démontre</h2>
-    <ul class="list">
-        <li>Concevoir et automatiser un pipeline de données complet, de l’API au tableau de bord.</li>
-        <li>Modéliser une base SQLite et calculer des indicateurs en SQL avec des fonctions de fenêtrage.</li>
-        <li>Formuler des questions et y répondre avec des statistiques inférentielles (bootstrap, Wilcoxon, khi-deux).</li>
-        <li>Restituer des résultats dans un tableau de bord interactif, un classeur Excel et des notebooks.</li>
-        <li>Fiabiliser un projet : tests automatisés, données de démonstration séparées, documentation détaillée.</li>
-    </ul>
-    <div class="block"><ul class="tags"><li>Python</li><li>SQLite</li><li>GitHub Actions</li><li>pandas</li><li>SciPy</li><li>Chart.js</li><li>Matplotlib</li><li>Jupyter</li><li>pytest</li><li>JavaScript</li><li>Excel</li></ul></div>
   </section>
 
   <p class="note">Projet de fan non officiel, sans lien avec NEXON. MapleStory est une marque de NEXON Korea Corporation et NEXON America Inc. Les données de jeu appartiennent à NEXON. Code et analyses © 2026 Tony Weng, tous droits réservés.</p>

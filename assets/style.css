@@ -382,3 +382,5 @@ a.shot:hover { border-color: var(--ink); }
 }
 .result strong { font-family: var(--font-display); font-size: 1.15rem; }
 .note { margin-top: 2.5rem; font-size: .85rem; color: var(--muted); max-width: 72ch; }
+.figure.wide { grid-column: 1 / -1; }
+.demo-tags { margin-top: 1rem; }
