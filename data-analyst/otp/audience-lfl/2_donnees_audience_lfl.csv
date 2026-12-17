@@ -1,0 +1,15 @@
+split_id,annee,split,ordre,peak_viewers,avg_viewers,hours_watched,airtime_h,statut,match_le_plus_suivi,source,note
+2021-spring,2021,Spring,1,194900,47521,,,publie,Solary vs Karmine Corp,https://escharts.com/blog/lfl-viewership-overview,Audience moyenne : esportsinsider.com/?p=126684
+2021-summer,2021,Summer,2,183000,37913,,,approx,,https://twitter.com/EsportsCharts/status/1643252091476115459,Pic arrondi par la source (183K) ; audience moyenne : esportsinsider.com/?p=126684
+2022-spring,2022,Spring,1,221118,65085,8900000,137.5,publie,Solary vs Karmine Corp,https://esportsinsider.com/2022/08/league-of-legends-european-regional-leagues-in-2022,Heures et duree : escharts.com/news/lfl-spring-2022-overview (8.9M arrondi)
+2022-summer,2022,Summer,2,210000,47978,,,approx,,https://twitter.com/EsportsCharts/status/1643252091476115459,Pic arrondi par la source (210K)
+2023-spring,2023,Spring,1,158615,43089,5802521,134.67,publie,Team GO vs Karmine Corp,https://escharts.com/tournaments/lol/lfl-spring-2023,
+2023-summer,2023,Summer,2,149157,37904,5003239,132,publie,Solary vs Karmine Corp,https://escharts.com/tournaments/lol/lfl-summer-2023-lol,
+2024-spring,2024,Spring,1,234100,,,,approx,Gentle Mates vs Karmine Corp Blue,https://escharts.com/news/lfl-hits-all-time-peak-viewership,Record de la ligue (234.1K)
+2024-summer,2024,Summer,2,135508,31200,3820824,124.92,publie,Gentle Mates vs Karmine Corp Blue,https://escharts.com/news/lfl-summer-2024-viewership-results,Heures et duree : escharts.com/events/lfl
+2025-winter,2025,Winter,0,111156,,,,publie,,https://bo3.gg/lol/news/nlc-winter-2025-surpassed-the-top-leagues-in-peak-viewers,
+2025-spring,2025,Spring,1,88000,,2730000,,approx,,https://esports-news.co.uk/2025/06/06/nlc-spring-2025-most-watched-lol,Valeurs arrondies par la source (88k et 2.73m)
+2025-summer,2025,Summer,2,59488,,,,calcule,Karmine Corp Blue vs Gentle Mates,https://escharts.com/news/lfl-summer-2025-challenges,Pic du Spring 2025 (88 000) moins 32.4 %
+2026-invitational,2026,Invitational,0,121047,22903,2358971,103,publie,,https://escharts.com/tournaments/lol/lfl-2026-invitational,
+2026-spring,2026,Spring,1,52100,,1287482,82.17,publie,,https://escharts.com/events/lfl,Duree 82 h 10
+2026-summer,2026,Summer,2,47038,,1196071,81.67,publie,Joblife vs ZYB,https://escharts.com/events/lfl,Duree 81 h 40
