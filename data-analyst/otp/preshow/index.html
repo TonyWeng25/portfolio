@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Préshow statistique de mes parties classées – Tony Weng</title>
+  <meta name="description" content="Un préshow façon plateau esport, généré en Python depuis l'API Riot sur 232 parties classées réelles : avance à 15 minutes, duels de botlane, matchups, comparaison avec Caliste.">
+  <meta name="author" content="Tony Weng">
+  <link rel="canonical" href="https://tonyweng25.github.io/portfolio/data-analyst/otp/preshow/">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Préshow statistique de mes parties classées – Tony Weng">
+  <meta property="og:description" content="232 parties classées réelles, de l'API Riot à un préshow de 14 slides généré automatiquement.">
+  <meta property="og:url" content="https://tonyweng25.github.io/portfolio/data-analyst/otp/preshow/">
+  <meta property="og:image" content="https://tonyweng25.github.io/portfolio/assets/projets/otp-preshow-01.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+  <script>try{var t=localStorage.getItem("tw-theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+  <link rel="preload" href="../../../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../../assets/style.css">
+  <script src="../../../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="../../../data-analyst/" aria-label="Tony Weng, accueil du portfolio"><span class="logo-mark" aria-hidden="true">TW</span><span>Tony Weng</span></a>
+    <nav class="nav" aria-label="Navigation principale">
+      <a href="../../../data-analyst/#projets">Projets</a>
+      <a href="../../../data-analyst/otp/" aria-current="page">OTP</a>
+      <a href="../../../data-analyst/projets-formation/">Formation</a>
+      <a href="../../../data-analyst/#parcours">Parcours</a>
+      <a href="../../../data-analyst/#contact">Contact</a>
+    </nav>
+    <button class="theme" id="theme" type="button" aria-label="Basculer entre thème clair et sombre">
+      <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+    </button>
+  </div>
+</header>
+<main id="contenu" class="wrap page">
+  <nav class="crumbs" aria-label="Fil d'Ariane">
+    <ol>
+      <li><a href="../../../data-analyst/">Accueil</a></li>
+      <li><a href="../../../data-analyst/otp/">One Trick Production</a></li>
+      <li aria-current="page">Préshow statistique</li>
+    </ol>
+  </nav>
+  <header class="page-head">
+    <p class="eyebrow">Section One Trick Production · projet 02 · décembre 2026</p>
+    <h1>Un préshow sur mes propres parties classées</h1>
+    <p class="lede">Avant un match, le préshow présente les joueurs avec quelques chiffres qui racontent une histoire. J’ai appliqué ce format à mes 232 parties classées de 2026 : les données viennent de l’API Riot, l’analyse est faite en SQL et pandas, et les 14 slides sont générées automatiquement en Python.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="./Preshow_Saffronyx.pdf" target="_blank" rel="noopener">Ouvrir le préshow (PDF)</a>
+      <a class="btn btn-ghost" href="https://github.com/TonyWeng25/portfolio/tree/main/data-analyst/otp/preshow" target="_blank" rel="noopener">Voir le code sur GitHub</a>
+    </div>
+    <dl class="facts">
+      <div><dt>données</dt><dd>232 parties classées EUW, juin à décembre 2026 (Flex, 5s, solo/duo)</dd></div>
+      <div><dt>stack</dt><dd>API Riot, SQLite, pandas, python-pptx, Pillow</dd></div>
+      <div><dt>sortie</dt><dd>14 slides : 12 « plateau », 2 « coulisses »</dd></div>
+    </dl>
+  </header>
+
+  <figure class="figure case-shot">
+    <a class="shot" href="./Preshow_Saffronyx.pdf" target="_blank" rel="noopener"><img src="../../../assets/projets/otp-preshow-01.webp" width="1600" height="900" alt="Slide d'ouverture du préshow : Saffronyx#BANG, Maître en Flex et en 5s, Diamant IV en solo/duo, 232 parties classées"></a>
+    <figcaption>La slide d’ouverture. Titres en Bebas Neue, chiffres en Barlow Condensed, visuels officiels Data Dragon.</figcaption>
+  </figure>
+
+  <section class="block" aria-labelledby="competences-ps">
+    <h2 id="competences-ps">Ce que ce projet démontre</h2>
+    <ul class="list">
+      <li>Collecter des données d’une API avec authentification, gestion des limites de débit et reprise sans doublons.</li>
+      <li>Modéliser une base SQLite à partir de JSON imbriqués (partie, participants, timeline) et relier chaque joueur à son adversaire direct par une auto-jointure.</li>
+      <li>Choisir les stats qu’un diffuseur met à l’antenne (KDA, DPM, GD@15, CSD@15, participation aux kills) et en tirer un titre par slide.</li>
+      <li>Produire un livrable prêt à diffuser, régénéré en une commande, avec des titres écrits à partir des chiffres.</li>
+    </ul>
+    <div class="demo-tags"><ul class="tags"><li>Python</li><li>API REST</li><li>SQLite</li><li>SQL</li><li>pandas</li><li>python-pptx</li><li>Pillow</li></ul></div>
+  </section>
+
+  <section class="block" aria-labelledby="questions-ps">
+    <h2 id="questions-ps">Les questions de départ</h2>
+    <ul class="list">
+      <li>Qu’est-ce qui fait gagner mes parties : la phase de lane, le champion, le poste, les coéquipiers ?</li>
+      <li>Est-ce que je bats mon adversaire direct, et contre quels ADC est-ce que je perds ?</li>
+      <li>Où est-ce que je me situe face à un ADC professionnel de la LEC ?</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="resultats-ps">
+    <h2 id="resultats-ps">Les résultats à l’antenne</h2>
+    <div class="gallery">
+      <figure class="figure"><div class="shot"><img src="../../../assets/projets/otp-preshow-04.webp" width="1600" height="900" alt="66 % de victoires avec de l'or d'avance à 15 minutes, 32 % en retard" loading="lazy"></div>
+        <figcaption>La stat qui tue : 66 % de victoires avec de l’or d’avance à 15 minutes, 32 % en retard.</figcaption></figure>
+      <figure class="figure"><div class="shot"><img src="../../../assets/projets/otp-preshow-05.webp" width="1600" height="900" alt="Duel de botlane : six indicateurs comparés à l'adversaire direct sur 171 parties en ADC" loading="lazy"></div>
+        <figcaption>Le duel de botlane : devant l’adversaire direct sur les 6 indicateurs, sur 171 parties en ADC.</figcaption></figure>
+      <figure class="figure"><div class="shot"><img src="../../../assets/projets/otp-preshow-06.webp" width="1600" height="900" alt="Meilleurs et pires matchups contre les ADC adverses" loading="lazy"></div>
+        <figcaption>Les matchups : 90 % de victoires contre Jhin, 1 victoire sur 6 contre Twitch.</figcaption></figure>
+      <figure class="figure"><div class="shot"><img src="../../../assets/projets/otp-preshow-08.webp" width="1600" height="900" alt="Taux de victoire selon le nombre de coéquipiers réguliers" loading="lazy"></div>
+        <figcaption>Le facteur équipe : 65 % de victoires avec 2 coéquipiers réguliers, 33 % sans aucun.</figcaption></figure>
+      <figure class="figure wide"><div class="shot"><img src="../../../assets/projets/otp-preshow-09.webp" width="1600" height="900" alt="Comparaison avec Caliste, ADC de Karmine Corp, sur huit statistiques" loading="lazy"></div>
+        <figcaption>Face à un pro : comparaison avec Caliste (Karmine Corp) sur 8 stats, d’après gol.gg, avec son meilleur champion de 2026.</figcaption></figure>
+    </div>
+    <p class="result">Sur mes 171 parties en ADC, je sors de la phase de lane avec <strong>+404 or</strong> en moyenne face à mon adversaire direct. En victoire, l’écart à 15 minutes est de <strong>+902 or</strong> ; en défaite, il tombe à <strong>−161</strong>, avec 2,3 morts de plus par partie.</p>
+  </section>
+
+  <section class="block" aria-labelledby="pipeline-ps">
+    <h2 id="pipeline-ps">Le pipeline</h2>
+    <ol class="pipeline">
+      <li>
+        <h3>Collecte</h3>
+        <p>Le script interroge l’API Riot : compte (account-v1), rangs (league-v4), parties et timelines (match-v5) pour les trois files classées. Il respecte la limite de débit de la clé de développement, ignore les remakes et ne retélécharge jamais une partie déjà en base. La clé passe par une variable d’environnement, jamais par le code.</p>
+        <p class="stack">requests · API Riot</p>
+      </li>
+      <li>
+        <h3>Stockage</h3>
+        <p>Trois tables SQLite : les parties, les 10 participants de chaque partie avec leur or, CS et XP à 15 minutes tirés de la timeline, et les rangs. Les images (splash arts, portraits, icônes) viennent de Data Dragon.</p>
+        <p class="stack">SQLite · Data Dragon</p>
+      </li>
+      <li>
+        <h3>Analyse</h3>
+        <p>Une auto-jointure relie chaque partie à l’adversaire au même poste, ce qui donne les écarts à 15 minutes. pandas calcule ensuite les taux de victoire par champion, poste, matchup, mois et nombre de coéquipiers réguliers (anonymisés), avec un seuil de 5 parties pour commenter un chiffre.</p>
+        <p class="stack">SQL · pandas</p>
+      </li>
+      <li>
+        <h3>Mise en forme</h3>
+        <p>python-pptx construit les slides et Pillow prépare les fonds (splash art, dégradé, flou). Chaque titre est écrit à partir des chiffres : si les données changent, le message change aussi.</p>
+        <p class="stack">python-pptx · Pillow</p>
+      </li>
+    </ol>
+    <figure class="figure case-shot"><div class="shot"><img src="../../../assets/projets/otp-preshow-13.webp" width="1600" height="900" alt="Slide coulisses : les quatre étapes du pipeline" loading="lazy"></div>
+      <figcaption>La partie technique reste en coulisses, sur les deux dernières slides.</figcaption></figure>
+  </section>
+
+  <section class="block" aria-labelledby="defis-ps">
+    <h2 id="defis-ps">Les difficultés rencontrées</h2>
+    <ul class="list">
+      <li><strong>Un échantillon déséquilibré.</strong> Seulement 16 parties en solo/duo : j’ai ajouté le Flex puis la file 5s pour atteindre 232 parties, et les slides indiquent le nombre de parties derrière chaque chiffre.</li>
+      <li><strong>Trouver le bon adversaire.</strong> L’API ne renseigne pas toujours le poste de chaque joueur : un duel n’est calculé que lorsque les deux joueurs ont le même poste, et que ce poste est renseigné.</li>
+      <li><strong>Garder l’immersion.</strong> Un préshow se regarde, il ne se lit pas : un message par slide, des chiffres en grand, les définitions et la méthode à la fin.</li>
+    </ul>
+  </section>
+
+  <section class="block" aria-labelledby="livrables-ps">
+    <div class="block-head"><h2 id="livrables-ps">Livrables</h2><p class="meta">5 fichiers</p></div>
+    <ul class="files">
+      <li class="file"><span class="ext">PDF</span><span class="file-label"><a href="./Preshow_Saffronyx.pdf" target="_blank" rel="noopener">Le préshow, 14 slides</a></span><span class="file-hint">1,5 Mo · ouvrir</span></li>
+      <li class="file"><span class="ext">PY</span><span class="file-label"><a href="https://github.com/TonyWeng25/portfolio/blob/main/data-analyst/otp/preshow/riot_collect.py" target="_blank" rel="noopener">Collecte API Riot vers SQLite</a></span><span class="file-hint">aperçu sur GitHub</span></li>
+      <li class="file"><span class="ext">PY</span><span class="file-label"><a href="https://github.com/TonyWeng25/portfolio/blob/main/data-analyst/otp/preshow/riot_collect_schema.py" target="_blank" rel="noopener">Schéma de la base SQLite</a></span><span class="file-hint">aperçu sur GitHub</span></li>
+      <li class="file"><span class="ext">PY</span><span class="file-label"><a href="https://github.com/TonyWeng25/portfolio/blob/main/data-analyst/otp/preshow/preshow_build.py" target="_blank" rel="noopener">Analyse et génération des slides</a></span><span class="file-hint">aperçu sur GitHub</span></li>
+      <li class="file"><span class="ext">MD</span><span class="file-label"><a href="https://github.com/TonyWeng25/portfolio/blob/main/data-analyst/otp/preshow/README.md" target="_blank" rel="noopener">Mode d’emploi</a></span><span class="file-hint">aperçu sur GitHub</span></li>
+    </ul>
+  </section>
+
+  <p class="note">Projet de fan non officiel, sans lien avec One Trick Production. Ce préshow n’est pas approuvé par Riot Games et ne reflète pas les opinions de Riot Games ni de quiconque participant officiellement à la production ou à la gestion de ses propriétés. Riot Games et toutes les propriétés associées sont des marques de Riot Games, Inc. Statistiques de Caliste : gol.gg, saison 2026, consulté le 16/12/2026.</p>
+
+  <nav class="pager" aria-label="Autres projets">
+    <a class="next" href="../audience-lfl/"><span>Voir aussi →</span><strong>L’audience de la LFL, 2021-2026</strong></a>
+  </nav>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Tony Weng · <a href="mailto:tonyweng25@gmail.com">tonyweng25@gmail.com</a></span>
+    <nav aria-label="Profils">
+      <a href="https://www.linkedin.com/in/tonyweng25" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/TonyWeng25" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
