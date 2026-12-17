@@ -12,7 +12,7 @@ Contact : tonyweng25@gmail.com · [LinkedIn](https://www.linkedin.com/in/tonywen
 | --- | --- |
 | `data-analyst/` | Page d'accueil du portfolio : profil, projets filtrables, services, parcours, compétences, contact |
 | `data-analyst/projets-personnels/` | Études de cas des projets personnels, dont Maple Tracker : pipeline de données automatisé (Python, SQLite, GitHub Actions) et tableau de bord |
-| `data-analyst/otp/` | Section réservée à ma candidature chez One Trick Production : étude de cas sur l'audience de la LFL (page web, notebook, données CSV, collecteur Twitch) et préshow statistique de mes parties classées (PDF, collecte API Riot, génération python-pptx) |
+| `data-analyst/otp/` | Section réservée à ma candidature chez One Trick Production : une page d'accueil, puis une page de présentation par projet. `audience-lfl/` : étude de cas interactive (`etude-de-cas.html`), notebook, données CSV, collecteur Twitch. `preshow/` : préshow en PDF, collecte API Riot, génération python-pptx |
 | `data-analyst/projets-formation/` | Les 13 projets de formation, classés par bloc de compétences RNCP, avec leurs livrables (notebooks, PDF, fichiers Power BI, modèle entraîné…) |
 | `assets/` | Feuille de style commune, script (thème clair/sombre, filtres, copie de l'e-mail), polices, favicon, image d'aperçu et captures des projets (`assets/projets/`) |
 | `archive/` | Ancienne version du portfolio, au format Markdown |

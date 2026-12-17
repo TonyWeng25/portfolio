@@ -73,7 +73,7 @@ def pct(x):
 
 def num(x, d=0):
     s = f"{x:,.{d}f}".replace(",", " ").replace(".", ",")
-    return s
+    return s.replace("-", "−")  # vrai signe moins
 
 
 # =================================================================== données
@@ -412,8 +412,8 @@ def build(df, ranks, out):
     D.text(s, f"de victoires quand il sort de la phase de lane avec de l'or d'avance à 15 minutes",
            0.65, 4.1, 6.6, 1.1, 26, WHITE, bold=True)
     D.text(s, [[("Derrière à 15 min : ", MUTED), (pct(behind.win.mean()), RED)],
-               [(f"{len(ahead)} parties devant, {len(behind)} derrière · écart moyen ", MUTED),
-                (f"{M['gd15']:+.0f} or", WHITE)]], 0.65, 5.3, 7, 1.0, 20, WHITE, bold=True, spacing=4)
+               [(f"En {R} : {len(ahead)} parties devant, {len(behind)} derrière · écart moyen ", MUTED),
+                (f"{'+' if M['gd15'] > 0 else ''}{num(M['gd15'])} or", WHITE)]], 0.65, 5.3, 8.2, 1.0, 20, WHITE, bold=True, spacing=4)
 
     # ---------- 5. Le duel de la botlane
     rows = [("Or à 15 min", M["gold15"], O["gold15"], 0), ("CS à 15 min", M["cs15"], O["cs15"], 0),
@@ -422,7 +422,8 @@ def build(df, ranks, out):
     won = sum(a > b for _, a, b, _ in rows)
     s = D.slide(pool.index[1] if len(pool) > 1 else sig,
                 "Le duel de la botlane" if role == "BOTTOM" else f"Le duel au poste de {R}",
-                f"{won} duels gagnés sur {len(rows)} face à ses adversaires directs")
+                (f"Devant ses adversaires directs sur les {len(rows)} indicateurs" if won == len(rows)
+                 else f"Devant ses adversaires directs sur {won} indicateurs sur {len(rows)}"))
     D.text(s, PLAYER, 0.6, 2.0, 5, 0.5, 30, BLUE, font_name=TITLE)
     D.text(s, "SES ADVERSAIRES DIRECTS", 6.7, 2.0, 6.0, 0.5, 30, RED, font_name=TITLE, align=PP_ALIGN.RIGHT)
     cx, half, cap = 6.667, 1.9, 0.30
@@ -435,7 +436,7 @@ def build(df, ranks, out):
         D.text(s, lab.upper(), 2.35, y + 0.14, 1.9, 0.3, 14, MUTED, bold=True)
         L = max(0.06, half * min(abs(rel), cap) / cap)
         D.box(s, cx - L if rel > 0 else cx, y + 0.19, L, 0.18, BLUE if rel > 0 else RED, radius=0.5)
-        D.text(s, f"{rel * 100:+.0f} %", (cx - L - 1.0) if rel > 0 else (cx + L + 0.1), y + 0.14, 0.9, 0.3, 14,
+        D.text(s, f"{'+' if rel > 0 else ''}{num(rel * 100)} %", (cx - L - 1.0) if rel > 0 else (cx + L + 0.1), y + 0.14, 0.9, 0.3, 14,
                BLUE if rel > 0 else RED, bold=True, align=PP_ALIGN.RIGHT if rel > 0 else PP_ALIGN.LEFT)
         ln = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(cx - 0.01), Inches(y + 0.08), Inches(0.02), Inches(0.4))
         ln.fill.solid()
@@ -498,8 +499,10 @@ def build(df, ranks, out):
                          f"{round((M['wr'] - wdf.win.mean()) * 100)} points sous son niveau en {R}.")
         good = [p for p, r in roles.iterrows() if p != role and p not in weak and r["size"] >= MIN_GAMES]
         for p in good:
-            lines.append(f"En {ROLES.get(p, p).lower()}, {pct(roles.loc[p, 'mean'])} sur {int(roles.loc[p, 'size'])} parties : "
-                         "un repli qui tient la route.")
+            gap = round((roles.loc[p, "mean"] - M["wr"]) * 100)
+            lines.append(f"En {ROLES.get(p, p).lower()} : {pct(roles.loc[p, 'mean'])} sur {int(roles.loc[p, 'size'])} parties, "
+                         + (f"au même niveau qu'en {R}." if abs(gap) <= 5
+                            else f"{abs(gap)} points {'au-dessus de' if gap > 0 else 'sous'} son niveau en {R}."))
         D.text(s, lines, 9.3, 2.9, 3.2, 3.4, 16, WHITE, spacing=10)
 
     # ---------- 8. Le facteur équipe
@@ -569,8 +572,7 @@ def build(df, ranks, out):
             ("Dégâts / min", num(W_["dpm"]), num(L_["dpm"])),
             ("KDA", num(W_["kda"], 2), num(L_["kda"], 2))]
     s = D.slide(pool.index[3] if len(pool) > 3 else sig, "Ce qui fait la différence",
-                f"En victoire : {sg(W_['gd15'] - L_['gd15'])} or à 15 min et {num(L_['deaths'] - W_['deaths'], 1)} mort"
-                f"{'s' if L_['deaths'] - W_['deaths'] >= 2 else ''} de moins")
+                f"{num(W_['gd15'] - L_['gd15'])} or d'écart à 15 min entre victoires et défaites")
     D.text(s, "VICTOIRES", 6.2, 1.95, 3.0, 0.5, 30, GREEN, font_name=TITLE, align=PP_ALIGN.CENTER)
     D.text(s, "DÉFAITES", 9.5, 1.95, 3.0, 0.5, 30, RED, font_name=TITLE, align=PP_ALIGN.CENTER)
     for i, (lab, a, b) in enumerate(rows):
@@ -604,7 +606,7 @@ def build(df, ranks, out):
 
     # ---------- 12. Les clés
     keys = [("Gagner la lane", pct(ahead.win.mean()), "de victoires avec de l'or d'avance à 15 min."),
-            ("Le pick de confiance", pct(champs.loc[best, "wr"]), f"sur {nice(best)} ({int(champs.loc[best, 'n'])} parties)."),
+            ("Le pick de confiance", pct(champs.loc[best, "wr"]), f"de victoires sur {nice(best)} ({int(champs.loc[best, 'n'])} parties)."),
             ("Rester en {}".format(R) if len(off) >= MIN_GAMES else "Rester en vie",
              pct(M["wr"]) if len(off) >= MIN_GAMES else num(W_["deaths"], 1),
              f"de victoires en {R}, contre {pct(off.win.mean())} ailleurs." if len(off) >= MIN_GAMES
@@ -622,7 +624,7 @@ def build(df, ranks, out):
     steps = [("API Riot", ["account-v1, league-v4", "match-v5 : détail et timeline", f"{S['games']} parties classées"]),
              ("SQLite", ["tables matches,", "participants (10 par partie),", "rank"]),
              ("SQL + pandas", ["adversaire direct par jointure,", "écarts à 15 min, matchups,", "coéquipiers réguliers"]),
-             ("python-pptx", ["slides générées,", "titres écrits par les chiffres,", "images Data Dragon"])]
+             ("python-pptx", ["slides générées,", "titres écrits à partir des chiffres,", "images Data Dragon"])]
     for i, (h, body) in enumerate(steps):
         x = 0.6 + i * 3.15
         D.card(s, x, 2.3, 2.75, 3.0)
@@ -646,7 +648,7 @@ def build(df, ranks, out):
             ("Adversaire direct", "joueur adverse au même poste (teamPosition)"),
             ("Coéquipier régulier", f"joueur retrouvé dans son équipe sur au moins {REGULAR} parties, anonymisé"),
             ("Échantillon", f"{S['games']} parties classées ({', '.join(f'{nq[q]} {QN[q]}' for q in (440, 710, 420) if nq.get(q))}), "
-                            f"{period} ; seuil : {MIN_GAMES} parties"),
+                            f"{period} ; commenté dès {MIN_GAMES} parties"),
             ("Référence pro", PRO["source"])]
     for i, (k, v) in enumerate(defs):
         y = 1.95 + i * 0.53
